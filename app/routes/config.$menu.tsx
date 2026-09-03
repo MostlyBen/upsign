@@ -6,7 +6,7 @@ import {
   EditMyGroups,
   General,
   Groups,
-  NewYear,
+  // NewYear,
   People,
   Preferences,
   Registrations,
