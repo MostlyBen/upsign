@@ -133,18 +133,19 @@ const SessionCardStudent = ({
       <div className="w-full">
         {/* Title */}
         <h1 className="font-bold text-lg">
-          {/* Flag */}
-          {enrollmentFlag && <span style={{ marginRight: '6px', transform: 'translateY(3px)', display: 'inline-block' }}>
-            <Emoji unified={enrollmentFlag ?? "1f389"} size={24} />
-          </span>}
-          {/* Title */}
-          {session.title}
           {(locked && signupAllowed) ? <span
-            style={{ position: "relative", top: "-2px", left: "4px" }}
+            style={{ position: "relative", top: "-2px", marginRight: "4px" }}
           >
             <LockClosedMini />
           </span> : ''}
 
+          {/* Title */}
+          {session.title}
+
+          {/* Flag */}
+          {enrollmentFlag && <span style={{ marginRight: '6px', transform: 'translateY(3px)', display: 'inline-block' }}>
+            <Emoji unified={enrollmentFlag ?? "1f389"} size={24} />
+          </span>}
         </h1>
 
         {(session.subtitle && session.subtitle !== "undefined") &&
