@@ -43,6 +43,7 @@ const SessionSelector = ({
   const [loading, setLoading] = useState<boolean>(true);
   const [locked, setLocked] = useState<boolean>(false);
   const [isEnabled, setIsEnabled] = useState<boolean>(true);
+  const [showAll, setShowAll] = useState<boolean>(false);
 
   // Get & subscribe to sessions for the hour
   useEffect(() => {
@@ -89,6 +90,7 @@ const SessionSelector = ({
 
     return () => unsubscribe();
   }, [db, selectedDate, userEnrollments]);
+  console.log("hour sessions:", hourSessions)
 
 
   const handleClickSession = (session: Session, enrolled: boolean) => {
@@ -131,15 +133,20 @@ const SessionSelector = ({
     )
   }
 
+  const isEnrolled = hourSessions.some(s => userEnrollments.some(e => e.session_id === s.id))
   return (
     <div>
 
       <div className="prose sticky top-0 z-10 bg-base-200 px-2 mx-[-0.5rem]">
-        <h2 className="mt-2 pt-2 mb-2">
+        <h2 className="mt-2 pt-2 mb-2 flex flex-row gap-2">
           {sessionTitle ?? `Session ${hour}`}
-          <span className="ml-2 font-light opacity-80">
+          <span className="font-light opacity-80">
             {sessionTime ?? ''}
           </span>
+          {(signupAllowed && !locked && isEnrolled) && <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => setShowAll(s => !s)}
+          >{showAll ? "Hide All" : "Show All"}</button>}
         </h2>
         <hr className="mb-4" />
       </div>
@@ -151,8 +158,12 @@ const SessionSelector = ({
           key={`session-card-${session.id}`}
           session={session}
           userDoc={userDoc}
-          signupAllowed={signupAllowed}
           userEnrollments={userEnrollments}
+          hideUnenrolled={
+            !signupAllowed ||
+            locked ||
+            (isEnrolled && !showAll)
+          }
           locked={locked}
         />)}
       </div>

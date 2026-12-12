@@ -9,9 +9,9 @@ type SessionCardStudentProps = {
   isEnabled: boolean,
   session: Session,
   userDoc: UpsignUser,
-  signupAllowed: boolean,
   userEnrollments: Enrollment[],
   locked?: boolean,
+  hideUnenrolled?: boolean,
 }
 
 const SessionCardStudent = ({
@@ -19,9 +19,9 @@ const SessionCardStudent = ({
   isEnabled,
   session,
   userDoc,
-  signupAllowed,
   userEnrollments,
   locked,
+  hideUnenrolled = true,
 }: SessionCardStudentProps) => {
   const [isFull, setIsFull] = useState<boolean>(false);
   const [isEnrolled, setIsEnrolled] = useState<boolean>(false);
@@ -105,11 +105,7 @@ const SessionCardStudent = ({
   }
 
 
-  if (!signupAllowed && !isEnrolled) {
-    return <div />
-  }
-
-  if (locked && !isEnrolled) {
+  if (hideUnenrolled && !isEnrolled) {
     return <div />
   }
 
@@ -133,11 +129,11 @@ const SessionCardStudent = ({
       <div className="w-full">
         {/* Title */}
         <h1 className="font-bold text-lg">
-          {(locked && signupAllowed) ? <span
+          {locked ? <span
             style={{ position: "relative", top: "-2px", marginRight: "4px" }}
           >
             <LockClosedMini />
-          </span> : ''}
+          </span> : <></>}
 
           {/* Title */}
           {session.title}
